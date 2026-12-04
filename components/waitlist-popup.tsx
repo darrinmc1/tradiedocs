@@ -51,7 +51,7 @@ export function WaitlistPopup() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, website: honeypot })
+        body: JSON.stringify({ email, source: 'popup', website: honeypot })
       })
       if (res.ok) setSubmitted(true)
     } catch (error) {
@@ -98,17 +98,16 @@ export function WaitlistPopup() {
                   <Gift className="h-5 w-5" />
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-orange-500/20 bg-orange-500/5 text-xs font-semibold text-orange-400 uppercase tracking-wider">
-                  <Sparkles className="h-3 w-3 animate-pulse" /> Free Tips
+                  <Sparkles className="h-3 w-3 animate-pulse" /> Updates
                 </div>
               </div>
 
               <h2 className="text-2xl font-extrabold tracking-tight text-white mb-2 font-display">
-                Get <span className="gradient-text-cyan">Compliance Tips</span> for Tradies
+                Let me know when new <span className="gradient-text-cyan">TradieDocs templates</span> are published
               </h2>
 
               <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                Practical WHS and paperwork tips, plus new template drops for
-                sole traders and small crews. No spam, no fluff.
+                We'll email you when new templates and guides are published.
               </p>
 
               <form
@@ -145,12 +144,9 @@ export function WaitlistPopup() {
                   type="submit"
                   className="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-sm tracking-wide"
                 >
-                  Get Weekly Tradie Tips
+                  Keep me informed
                 </button>
 
-                <p className="text-slate-500 text-[11px] text-center mt-2 leading-relaxed">
-                  No spam. Unsubscribe with one click. AU tradies only.
-                </p>
               </form>
             </>
           ) : (
@@ -162,7 +158,7 @@ export function WaitlistPopup() {
                 You&apos;re In!
               </h2>
               <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-[320px]">
-                Compliance tips and template drops start next week.
+                Thanks, you're on the list.
               </p>
               <button
                 onClick={handleClose}
